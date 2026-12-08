@@ -424,17 +424,12 @@ const testimoni = [
 ];
 
 const wilayah = [
-  "Jakarta Pusat",
-  "Jakarta Utara",
-  "Jakarta Selatan",
-  "Jakarta Barat",
-  "Jakarta Timur",
-  "Bekasi",
+  "Jakarta",
+  "Bogor",
   "Depok",
   "Tangerang",
-  "Bogor",
-  "Cikarang",
-  "Karawang",
+  "Bekasi",
+  "Berada di area lain ? Hubungi kami",
 ];
 
 const tickerText =
@@ -1181,7 +1176,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                 style={{ padding: "13px 22px", borderRadius: 11, fontSize: 14 }}
               >
                 <Icons.Phone size={16} color="#0A1628" />
-                Pesan Darurat Sekarang
+                Pesan Sekarang
               </button>
               <a href="#layanan" style={{ textDecoration: "none" }}>
                 <button
