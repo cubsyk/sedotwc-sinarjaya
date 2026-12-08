@@ -407,7 +407,7 @@ const testimoni = [
     nama: "Budi Santoso",
     lokasi: "Bekasi Utara",
     bintang: 5,
-    teks: "Pelayanan sangat cepat, baru order jam 9 malam langsung ditangani. Teknisi profesional dan bersih.",
+    teks: "Pelayanan sangat cepat, baru order jam 9 pagi langsung ditangani. Teknisi profesional dan bersih.",
   },
   {
     nama: "Rina Wulandari",
@@ -1943,7 +1943,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
             >
               <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                 <Icons.Pin size={13} color="#FFC107" />
-                Pool Armada: Jl. Raya Kalimalang No. 88, Bekasi, Jawa Barat 17145
+                Pool Armada: Bekasi, Jawa Barat
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                 <Icons.Phone size={13} color="#FFC107" />
