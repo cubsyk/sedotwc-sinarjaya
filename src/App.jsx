@@ -156,6 +156,7 @@ const globalStyles = `
   .grid-galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .grid-testimoni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .grid-keunggulan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-footer { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; }
 
   .stripe-bg {
     background-image: repeating-linear-gradient(
@@ -288,6 +289,7 @@ const globalStyles = `
     .grid-galeri { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-testimoni { grid-template-columns: 1fr; }
     .grid-keunggulan { grid-template-columns: repeat(2, 1fr); }
+    .grid-footer { grid-template-columns: 1fr; gap: 24px; }
   }
   @media (max-width: 600px) {
     .grid-layanan { grid-template-columns: 1fr; gap: 14px; }
@@ -299,10 +301,10 @@ const globalStyles = `
     .floating-wa { display: none !important; }
     .section-pad { padding: 44px 16px !important; }
     .hero-pad { padding: 40px 16px 60px !important; }
+    .footer-pad { padding: 28px 16px 76px !important; }
   }
   @media (min-width: 601px) {
     .show-mobile { display: none !important; }
-    footer { padding-bottom: 36px !important; }
   }
 `;
 
@@ -824,10 +826,10 @@ export default function App() {
     trackKonversi("Form_Submit_WA");
 
     const pesanForm = `Halo *Sedot WC Sinar Jaya*, saya ingin memesan layanan:
-• *Nama:* ${formNama}
-• *No. WA:* ${formTelp}
-• *Layanan:* ${formLayanan}
-• *Wilayah:* ${formWilayah}${formKet ? `\n• *Keterangan:* ${formKet}` : ""}
+- *Nama:* ${formNama}
+- *No. WA:* ${formTelp}
+- *Layanan:* ${formLayanan}
+- *Wilayah:* ${formWilayah}${formKet ? `\n• *Keterangan:* ${formKet}` : ""}
 
 Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
 
@@ -1896,103 +1898,159 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
       </section>
 
       {/* FOOTER */}
-      <footer style={{ background: "#0A1628", padding: "40px 20px 44px" }}>
-        <div
-          style={{
-            maxWidth: 1200,
-            margin: "0 auto",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            flexWrap: "wrap",
-            gap: 24,
-          }}
-        >
-          <div style={{ maxWidth: 480 }}>
-            <div
-              style={{
-                fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: 22,
-                color: "white",
-                marginBottom: 6,
-              }}
-            >
-              SEDOT WC SINAR JAYA
+      <footer
+        className="footer-pad"
+        style={{ background: "#0A1628", padding: "36px 20px 24px" }}
+      >
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <div
+            className="grid-footer"
+            style={{
+              paddingBottom: 24,
+              borderBottom: "1px solid rgba(255,255,255,0.08)",
+            }}
+          >
+            {/* Kolom 1: Brand & Deskripsi */}
+            <div>
+              <div
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: 22,
+                  color: "white",
+                  marginBottom: 6,
+                  letterSpacing: "0.02em",
+                }}
+              >
+                SEDOT WC SINAR JAYA
+              </div>
+              <p
+                style={{
+                  fontSize: 13,
+                  color: "rgba(255,255,255,0.55)",
+                  lineHeight: 1.65,
+                  maxWidth: 380,
+                }}
+              >
+                Jasa Sedot WC &amp; Pelancaran Saluran Mampet Profesional Area
+                Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi).
+              </p>
             </div>
-            <div
-              style={{
-                fontSize: 13,
-                color: "rgba(255,255,255,0.6)",
-                lineHeight: 1.6,
-                marginBottom: 10,
-              }}
-            >
-              Jasa Sedot WC & Pelancaran Saluran Mampet Profesional Area
-              Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi).
+
+            {/* Kolom 2: Navigasi */}
+            <div>
+              <div
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  color: "#FFC107",
+                  marginBottom: 10,
+                }}
+              >
+                Navigasi
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                {[
+                  ["Layanan", "#layanan"],
+                  ["Armada", "#armada"],
+                  ["Wilayah", "#wilayah"],
+                  ["Hubungi Kami", "#beranda"],
+                ].map(([label, href]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    className="nav-link"
+                    style={{ fontSize: 13 }}
+                  >
+                    {label}
+                  </a>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setPrivasiOpen(true)}
+                  className="nav-link"
+                  style={{
+                    background: "none",
+                    border: "none",
+                    padding: 0,
+                    fontSize: 13,
+                    textAlign: "left",
+                    fontFamily: "inherit",
+                  }}
+                >
+                  Kebijakan Privasi
+                </button>
+              </div>
             </div>
-            <div
-              style={{
-                fontSize: 12,
-                color: "rgba(255,255,255,0.45)",
-                lineHeight: 1.7,
-                marginBottom: 12,
-                display: "flex",
-                flexDirection: "column",
-                gap: 4,
-              }}
-            >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <Icons.Pin size={13} color="#FFC107" />
-                Pool Armada: Bekasi, Jawa Barat
-              </span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <Icons.Phone size={13} color="#FFC107" />
-                Hotline 24 Jam: 0812-9393-996
-              </span>
-            </div>
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.3)" }}>
-              © 2026 Sedot WC Sinar Jaya. All rights reserved.
+
+            {/* Kolom 3: Kontak & Pool */}
+            <div>
+              <div
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  color: "#FFC107",
+                  marginBottom: 10,
+                }}
+              >
+                Kontak &amp; Operasional
+              </div>
+              <div
+                style={{
+                  fontSize: 13,
+                  color: "rgba(255,255,255,0.65)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <Icons.Pin size={14} color="#FFC107" />
+                  Pool Armada: Bekasi, Jawa Barat
+                </span>
+                <a
+                  href="tel:08129393996"
+                  onClick={() => trackKonversi("Footer_Telp")}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    color: "rgba(255,255,255,0.65)",
+                    textDecoration: "none",
+                  }}
+                >
+                  <Icons.Phone size={14} color="#FFC107" />
+                  Hotline 24 Jam: 0812-9393-996
+                </a>
+              </div>
             </div>
           </div>
 
+          {/* Baris Copyright */}
           <div
             style={{
+              paddingTop: 16,
               display: "flex",
-              gap: 20,
-              flexWrap: "wrap",
+              justifyContent: "space-between",
               alignItems: "center",
+              flexWrap: "wrap",
+              gap: 8,
+              fontSize: 12,
+              color: "rgba(255,255,255,0.35)",
+              paddingRight: 64,
             }}
           >
-            {[
-              ["Layanan", "#layanan"],
-              ["Armada", "#armada"],
-              ["Wilayah", "#wilayah"],
-              ["Hubungi Kami", "#beranda"],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                className="nav-link"
-                style={{ fontSize: 13, lineHeight: 1 }}
-              >
-                {label}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => setPrivasiOpen(true)}
-              className="nav-link"
-              style={{
-                background: "none",
-                border: "none",
-                padding: 0,
-                fontSize: 13,
-                lineHeight: 1,
-                fontFamily: "inherit",
-              }}
-            >
-              Kebijakan Privasi
-            </button>
+            <span>© 2026 Sedot WC Sinar Jaya. All rights reserved.</span>
+            <span>Layanan Darurat 24 Jam Nonstop</span>
           </div>
         </div>
       </footer>
