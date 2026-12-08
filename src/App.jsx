@@ -301,7 +301,8 @@ const globalStyles = `
     .floating-wa { display: none !important; }
     .section-pad { padding: 44px 16px !important; }
     .hero-pad { padding: 40px 16px 60px !important; }
-    .footer-pad { padding: 28px 16px 76px !important; }
+    .footer-pad { padding: 28px 16px 115px !important; }
+    .footer-copy { padding-right: 0 !important; }
   }
   @media (min-width: 601px) {
     .show-mobile { display: none !important; }
