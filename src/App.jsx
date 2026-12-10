@@ -1349,10 +1349,10 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
           style={{
             maxWidth: 1200,
             margin: "0 auto",
-            padding: "60px 20px 80px",
+            padding: "28px 20px 64px",
             display: "flex",
             gap: 36,
-            alignItems: "center",
+            alignItems: "flex-start",
             flexWrap: "wrap",
           }}
         >
@@ -1370,9 +1370,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               Armada Terdekat Jabodetabek • Siaga 24 Jam
             </div>
             <h1 className="hero-title">
-              SOLUSI
-              <br />
-              <span>SEDOT WC</span>
+              JASA <span>SEDOT WC</span>
               <br />
               JABODETABEK
             </h1>
