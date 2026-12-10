@@ -88,6 +88,11 @@ const Icons = {
       <polygon points="22 2 15 22 11 13 2 9 22 2" />
     </svg>
   ),
+  ChevronDown: ({ size = 18, color = "#0A1628" }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  ),
 };
 
 const globalStyles = `
@@ -144,6 +149,29 @@ const globalStyles = `
   }
   .card-galeri:hover { transform: translateY(-4px); border-color: var(--blue-light); }
 
+  .card-kota {
+    background: white; border: 1.5px solid var(--gray-light);
+    border-radius: 16px; padding: 20px;
+  }
+
+  .chip-wilayah {
+    background: #F4F6FA; border: 1px solid #E2E8F0;
+    border-radius: 100px; padding: 6px 13px; font-size: 12.5px;
+    font-weight: 600; color: var(--navy); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: border-color 0.18s, background 0.18s, transform 0.12s;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .chip-wilayah:hover {
+    border-color: var(--blue-light); background: #E3EEFA; color: var(--blue); transform: translateY(-1px);
+  }
+
+  .faq-item {
+    background: white; border: 1.5px solid var(--gray-light);
+    border-radius: 14px; overflow: hidden; transition: border-color 0.18s;
+  }
+  .faq-item:hover { border-color: var(--blue-light); }
+
   .badge-darurat {
     display: inline-flex; align-items: center; gap: 6px;
     background: rgba(255,193,7,0.15); border: 1px solid rgba(255,193,7,0.4);
@@ -156,6 +184,7 @@ const globalStyles = `
   .grid-galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .grid-testimoni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .grid-keunggulan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-wilayah { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .grid-footer { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; }
 
   .stripe-bg {
@@ -289,6 +318,7 @@ const globalStyles = `
     .grid-galeri { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-testimoni { grid-template-columns: 1fr; }
     .grid-keunggulan { grid-template-columns: repeat(2, 1fr); }
+    .grid-wilayah { grid-template-columns: 1fr; }
     .grid-footer { grid-template-columns: 1fr; gap: 24px; }
   }
   @media (max-width: 600px) {
@@ -426,17 +456,114 @@ const testimoni = [
   },
 ];
 
-const wilayah = [
-  "Jakarta",
-  "Bogor",
-  "Depok",
-  "Tangerang",
-  "Bekasi",
-  "Berada di area lain ? Hubungi kami",
+const kelompokWilayah = [
+  {
+    kota: "Sedot WC Jakarta",
+    subjudul: "Melayani seluruh 5 wilayah administratif DKI Jakarta",
+    area: [
+      "Jakarta Timur (Cakung, Duren Sawit, Jatinegara, Kramat Jati, Cipayung, Ciracas, Pasar Rebo, Makasar)",
+      "Jakarta Selatan (Kebayoran, Tebet, Pasar Minggu, Jagakarsa, Cilandak, Mampang)",
+      "Jakarta Pusat (Menteng, Tanah Abang, Kemayoran, Cempaka Putih, Senen)",
+      "Jakarta Barat (Cengkareng, Kebon Jeruk, Kembangan, Kalideres, Palmerah)",
+      "Jakarta Utara (Kelapa Gading, Tanjung Priok, Koja, Cilincing, Penjaringan)",
+    ],
+  },
+  {
+    kota: "Sedot WC Bekasi",
+    subjudul: "Melayani seluruh kecamatan Kota & Kabupaten Bekasi",
+    area: [
+      "Bekasi Barat",
+      "Bekasi Timur",
+      "Bekasi Selatan",
+      "Bekasi Utara",
+      "Medan Satria",
+      "Pondok Gede",
+      "Jatiasih",
+      "Pondok Melati",
+      "Rawalumbu",
+      "Mustikajaya",
+      "Bantargebang",
+      "Jatisampurna",
+      "Tambun",
+      "Cibitung",
+      "Cikarang",
+    ],
+  },
+  {
+    kota: "Sedot WC Depok & Cibubur",
+    subjudul: "Armada terdekat siap meluncur ke seluruh kecamatan Depok",
+    area: [
+      "Cimanggis",
+      "Sukmajaya",
+      "Beji",
+      "Pancoran Mas",
+      "Tapos",
+      "Cilodong",
+      "Sawangan",
+      "Bojongsari",
+      "Limo",
+      "Cinere",
+      "Cipayung Depok",
+      "Cibubur & Sekitarnya",
+    ],
+  },
+  {
+    kota: "Sedot WC Tangerang & Bogor",
+    subjudul: "Jangkauan cepat untuk Kota/Kabupaten Tangerang, Tangsel & Bogor",
+    area: [
+      "Tangerang Kota (Cipondoh, Ciledug, Karawaci, Karang Tengah, Pinang)",
+      "Tangerang Selatan (BSD, Serpong, Pamulang, Ciputat, Bintaro)",
+      "Kabupaten Tangerang (Cikupa, Kelapa Dua, Curug, Balaraja)",
+      "Bogor Kota (Bogor Timur, Barat, Tengah, Utara, Selatan, Tanah Sareal)",
+      "Kabupaten Bogor (Cibinong, Gunung Putri, Cileungsi, Citeureup, Bojonggede)",
+    ],
+  },
+];
+
+const opsiFormWilayah = [
+  "Jakarta Timur",
+  "Jakarta Selatan",
+  "Jakarta Pusat",
+  "Jakarta Barat",
+  "Jakarta Utara",
+  "Kota Bekasi",
+  "Kabupaten Bekasi (Tambun / Cikarang)",
+  "Kota Depok & Cibubur",
+  "Kota Tangerang",
+  "Tangerang Selatan (BSD / Bintaro / Pamulang)",
+  "Kota & Kabupaten Bogor",
+];
+
+const daftarFaq = [
+  {
+    tanya: "Berapa harga jasa sedot WC di area Jabodetabek?",
+    jawab:
+      "Tarif jasa sedot WC / pengurasan septic tank penuh mulai dari Rp 300.000. Harga final selalu kami informasikan secara transparan sebelum selang diturunkan dan pengerjaan dimulai, tanpa biaya tersembunyi.",
+  },
+  {
+    tanya: "Berapa lama armada sedot WC terdekat sampai ke rumah saya?",
+    jawab:
+      "Dengan jaringan armada yang tersebar di Jakarta, Bogor, Depok, Tangerang, dan Bekasi, tim kami rata-rata tiba di lokasi sekitar 30 hingga 60 menit setelah pemesanan dikonfirmasi.",
+  },
+  {
+    tanya: "Rumah saya di dalam gang sempit yang tidak masuk mobil, apakah bisa?",
+    jawab:
+      "Bisa. Setiap truk tangki kami dilengkapi selang vakum fleksibel ekstra panjang lebih dari 100 meter sehingga tetap mampu menyedot septic tank di dalam gang sempit tanpa membongkar lantai.",
+  },
+  {
+    tanya: "Apakah layanan buka 24 jam termasuk hari Minggu dan tanggal merah?",
+    jawab:
+      "Ya, Sedot WC Sinar Jaya siaga 24 jam nonstop setiap hari di seluruh Jabodetabek termasuk malam hari, akhir pekan, maupun hari libur nasional dengan tarif normal.",
+  },
+  {
+    tanya: "Apakah ada garansi setelah pengerjaan selesai?",
+    jawab:
+      "Ada. Semua pengerjaan sedot WC maupun pelancaran saluran mampet bergaransi tuntas dan bersih. Jika masih ada kendala pada saluran yang sama, tim kami siap datang kembali.",
+  },
 ];
 
 const tickerText =
-  "✦ Melayani Seluruh Jabodetabek  ✦ Respons Cepat 24 Jam  ✦ Harga Transparan  ✦ Bergaransi  ✦ Mobil Tanki Modern  ✦ 10+ Tahun Pengalaman  ✦ Melayani Seluruh Jabodetabek  ✦ Respons Cepat 24 Jam  ✦ Harga Transparan  ✦ Bergaransi  ✦ Mobil Tanki Modern  ✦ 10+ Tahun Pengalaman  ";
+  "✦ Jasa Sedot WC Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi)  ✦ Respons Cepat 24 Jam  ✦ Harga Transparan  ✦ Bergaransi  ✦ Selang Panjang 100M+  ✦ Jasa Sedot WC Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi)  ✦ Respons Cepat 24 Jam  ✦ Harga Transparan  ✦ Bergaransi  ✦ Selang Panjang 100M+  ";
 
 function BrandLogo({ size = 48 }) {
   const [imgError, setImgError] = useState(false);
@@ -632,7 +759,7 @@ function PopupPesan({ layananDipilih, onClose }) {
               marginBottom: 2,
             }}
           >
-            Layanan dipilih
+            Layanan / Area dipilih
           </div>
           <div style={{ fontSize: 14, fontWeight: 600, color: "#0A1628" }}>
             {layananDipilih}
@@ -779,7 +906,7 @@ function PopupPrivasi({ onClose }) {
             dan pengerjaan layanan di lokasi Anda.
           </p>
           <p>
-            <strong>2. Keamanan & Kerahasiaan:</strong> Kami tidak pernah
+            <strong>2. Keamanan &amp; Kerahasiaan:</strong> Kami tidak pernah
             menjual, menyewakan, atau membagikan data kontak pelanggan kepada
             pihak ketiga mana pun di luar tim operasional lapangan kami.
           </p>
@@ -800,7 +927,7 @@ function PopupPrivasi({ onClose }) {
             marginTop: 18,
           }}
         >
-          Mengerti & Tutup
+          Mengerti &amp; Tutup
         </button>
       </div>
     </div>
@@ -811,12 +938,13 @@ export default function App() {
   const [formNama, setFormNama] = useState("");
   const [formTelp, setFormTelp] = useState("");
   const [formLayanan, setFormLayanan] = useState("Sedot WC / Septic Tank");
-  const [formWilayah, setFormWilayah] = useState("Jakarta Selatan");
+  const [formWilayah, setFormWilayah] = useState("Jakarta Timur");
   const [formKet, setFormKet] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [popupLayanan, setPopupLayanan] = useState(null);
   const [privasiOpen, setPrivasiOpen] = useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
   const handleSubmit = () => {
     if (!formNama || !formTelp) {
@@ -830,7 +958,7 @@ export default function App() {
 - *Nama:* ${formNama}
 - *No. WA:* ${formTelp}
 - *Layanan:* ${formLayanan}
-- *Wilayah:* ${formWilayah}${formKet ? `\n• *Keterangan:* ${formKet}` : ""}
+- *Wilayah:* ${formWilayah}${formKet ? `\n- *Keterangan:* ${formKet}` : ""}
 
 Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
 
@@ -905,8 +1033,8 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               {[
                 ["Layanan", "#layanan"],
                 ["Armada", "#armada"],
-                ["Cara Kerja", "#cara-kerja"],
-                ["Wilayah", "#wilayah"],
+                ["Wilayah Jabodetabek", "#wilayah"],
+                ["FAQ", "#faq"],
                 ["Testimoni", "#testimoni"],
               ].map(([label, href]) => (
                 <a
@@ -1046,7 +1174,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                   fontWeight: 600,
                 }}
               >
-                JASA SEDOT WC PROFESIONAL
+                JASA SEDOT WC JABODETABEK
               </div>
             </div>
           </div>
@@ -1057,8 +1185,8 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
             {[
               ["Layanan", "#layanan"],
               ["Armada", "#armada"],
-              ["Cara Kerja", "#cara-kerja"],
-              ["Wilayah", "#wilayah"],
+              ["Wilayah Jabodetabek", "#wilayah"],
+              ["FAQ", "#faq"],
               ["Testimoni", "#testimoni"],
             ].map(([l, h]) => (
               <a key={l} href={h} className="nav-link">
@@ -1150,38 +1278,38 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                   flexShrink: 0,
                 }}
               />
-              Siap Melayani 24 Jam / 7 Hari
+              Armada Terdekat Jabodetabek • Siaga 24 Jam
             </div>
             <h1 className="hero-title">
               SOLUSI
               <br />
               <span>SEDOT WC</span>
               <br />
-              TERPERCAYA
+              JABODETABEK
             </h1>
             <p
               style={{
-                color: "rgba(255,255,255,0.6)",
+                color: "rgba(255,255,255,0.65)",
                 fontSize: 15,
                 lineHeight: 1.7,
                 margin: "18px 0 28px",
-                maxWidth: 420,
+                maxWidth: 440,
               }}
             >
-              Layanan sedot WC, tinja, dan limbah cair profesional. Beroperasi
-              di seluruh Jabodetabek dengan armada lengkap dan tim
-              berpengalaman.
+              Layanan sedot WC terdekat, kuras septic tank penuh, dan pelancaran
+              saluran mampet area Jakarta, Bogor, Depok, Tangerang, dan Bekasi.
+              Siap meluncur 24 jam tanpa bongkar, harga transparan &amp; bergaransi.
             </p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <button
                 className="btn-kuning"
-                onClick={() => setPopupLayanan("Sedot WC / Septic Tank")}
+                onClick={() => setPopupLayanan("Sedot WC Jabodetabek / Terdekat")}
                 style={{ padding: "13px 22px", borderRadius: 11, fontSize: 14 }}
               >
                 <Icons.Phone size={16} color="#0A1628" />
                 Pesan Sekarang
               </button>
-              <a href="#layanan" style={{ textDecoration: "none" }}>
+              <a href="#wilayah" style={{ textDecoration: "none" }}>
                 <button
                   className="btn-outline"
                   style={{
@@ -1190,7 +1318,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                     fontSize: 14,
                   }}
                 >
-                  Lihat Layanan
+                  Cek Area Wilayah
                 </button>
               </a>
             </div>
@@ -1206,14 +1334,14 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               {[
                 ["10+", "Tahun Pengalaman"],
                 ["5.000+", "Pelanggan Puas"],
-                ["< 60 Mnt", "Waktu Respons"],
+                ["< 60 Mnt", "Armada Tiba"],
               ].map(([num, label]) => (
                 <div key={label}>
                   <div className="number-big">{num}</div>
                   <div
                     style={{
                       fontSize: 11,
-                      color: "rgba(255,255,255,0.4)",
+                      color: "rgba(255,255,255,0.45)",
                       fontWeight: 500,
                       marginTop: 2,
                     }}
@@ -1286,10 +1414,10 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                     marginBottom: 3,
                   }}
                 >
-                  PESAN LAYANAN
+                  PESAN LAYANAN TERDEKAT
                 </div>
                 <p style={{ fontSize: 12, color: "#5C6880", marginBottom: 16 }}>
-                  Isi form ini, langsung terhubung ke WhatsApp kami
+                  Isi form ini, langsung terhubung ke WhatsApp armada kami
                 </p>
                 <div
                   style={{ display: "flex", flexDirection: "column", gap: 11 }}
@@ -1365,14 +1493,14 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                         marginBottom: 4,
                       }}
                     >
-                      Wilayah
+                      Wilayah / Kota
                     </label>
                     <select
                       className="input-form"
                       value={formWilayah}
                       onChange={(e) => setFormWilayah(e.target.value)}
                     >
-                      {wilayah.map((w) => (
+                      {opsiFormWilayah.map((w) => (
                         <option key={w}>{w}</option>
                       ))}
                     </select>
@@ -1392,7 +1520,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                     <textarea
                       className="input-form"
                       rows={2}
-                      placeholder="Contoh: Septic tank belum dikuras 2 tahun..."
+                      placeholder="Contoh: Septic tank penuh / saluran mampet / gang masuk 30m..."
                       value={formKet}
                       onChange={(e) => setFormKet(e.target.value)}
                       style={{ resize: "none" }}
@@ -1440,22 +1568,22 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               {
                 icon: <Icons.Bolt />,
                 title: "Respons < 60 Menit",
-                desc: "Tim kami tiba di lokasi Anda dalam waktu kurang dari 1 jam",
+                desc: "Armada terdekat di Jabodetabek siap tiba di lokasi Anda dalam waktu kurang dari 1 jam",
               },
               {
                 icon: <Icons.Wallet />,
                 title: "Harga Transparan",
-                desc: "Tidak ada biaya tersembunyi. Harga final sesuai penawaran",
+                desc: "Tidak ada biaya tersembunyi. Harga final disepakati sebelum pengerjaan",
               },
               {
                 icon: <Icons.ShieldCheck />,
                 title: "Bergaransi",
-                desc: "Pekerjaan kami bergaransi. Tidak beres, kami kembali tanpa biaya",
+                desc: "Pekerjaan kami bergaransi. Tidak beres, kami kembali tanpa biaya tambahan",
               },
               {
                 icon: <Icons.Leaf />,
                 title: "Ramah Lingkungan",
-                desc: "Pembuangan limbah sesuai standar regulasi lingkungan hidup",
+                desc: "Pembuangan limbah sesuai standar regulasi lingkungan hidup resmi",
               },
             ].map((k) => (
               <div
@@ -1507,11 +1635,11 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               color: "#5C6880",
               fontSize: 14,
               marginBottom: 36,
-              maxWidth: 500,
+              maxWidth: 520,
             }}
           >
-            Dari sedot WC rumahan hingga penanganan limbah industri, kami siap
-            dengan armada dan SDM yang tepat.
+            Dari sedot WC rumahan hingga penanganan limbah industri di seluruh
+            Jakarta, Bogor, Depok, Tangerang, dan Bekasi.
           </p>
           <div className="grid-layanan">
             {layanan.map((l) => (
@@ -1578,7 +1706,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <span className="section-label">Kesiapan Operasional</span>
           <h2 className="section-title" style={{ marginBottom: 8 }}>
-            ARMADA & STANDAR KERJA
+            ARMADA &amp; STANDAR KERJA
           </h2>
           <p
             style={{
@@ -1684,41 +1812,146 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
         </div>
       </section>
 
-      {/* WILAYAH */}
+      {/* WILAYAH JABODETABEK */}
       <section
         id="wilayah"
         className="section-pad"
         style={{ background: "#F4F6FA", padding: "64px 20px" }}
       >
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <span className="section-label">Area Pelayanan</span>
+          <span className="section-label">Area Pelayanan Terdekat</span>
           <h2 className="section-title" style={{ marginBottom: 8 }}>
-            JANGKAUAN WILAYAH
+            JANGKAUAN WILAYAH JABODETABEK
+          </h2>
+          <p
+            style={{
+              color: "#5C6880",
+              fontSize: 14,
+              marginBottom: 28,
+              maxWidth: 660,
+              lineHeight: 1.6,
+            }}
+          >
+            Armada terdekat kami siap meluncur ke seluruh Jakarta, Bogor, Depok,
+            Tangerang, dan Bekasi. Klik area atau kecamatan Anda untuk langsung
+            terhubung dengan tim lapangan:
+          </p>
+
+          <div className="grid-wilayah">
+            {kelompokWilayah.map((grup) => (
+              <div key={grup.kota} className="card-kota">
+                <div
+                  style={{
+                    fontWeight: 700,
+                    fontSize: 16,
+                    color: "#0A1628",
+                    marginBottom: 3,
+                  }}
+                >
+                  {grup.kota}
+                </div>
+                <div
+                  style={{
+                    fontSize: 12.5,
+                    color: "#5C6880",
+                    marginBottom: 14,
+                  }}
+                >
+                  {grup.subjudul}
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {grup.area.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setPopupLayanan(`Sedot WC Area ${item}`)}
+                      className="chip-wilayah"
+                    >
+                      <Icons.Pin size={13} color="#1565C0" />
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ (TANYA JAWAB) */}
+      <section
+        id="faq"
+        className="section-pad"
+        style={{ background: "white", padding: "64px 20px" }}
+      >
+        <div style={{ maxWidth: 860, margin: "0 auto" }}>
+          <span className="section-label">Informasi Layanan</span>
+          <h2 className="section-title" style={{ marginBottom: 8 }}>
+            PERTANYAAN YANG SERING DIAJUKAN
           </h2>
           <p style={{ color: "#5C6880", fontSize: 14, marginBottom: 28 }}>
-            Kami melayani seluruh wilayah Jabodetabek dan sekitarnya.
+            Jawaban cepat seputar tarif, estimasi kedatangan armada terdekat, dan
+            prosedur pengerjaan Sedot WC Sinar Jaya.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            {wilayah.map((w) => (
-              <span
-                key={w}
-                style={{
-                  background: "white",
-                  border: "1.5px solid #E8ECF4",
-                  borderRadius: 100,
-                  padding: "8px 16px",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: "#0A1628",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
-              >
-                <Icons.Pin size={14} color="#1565C0" />
-                {w}
-              </span>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {daftarFaq.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div key={item.tanya} className="faq-item">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                    style={{
+                      width: "100%",
+                      padding: "18px 20px",
+                      background: "none",
+                      border: "none",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 14,
+                      cursor: "pointer",
+                      textAlign: "left",
+                      fontFamily: "'IBM Plex Sans', sans-serif",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: 15,
+                        fontWeight: 700,
+                        color: "#0A1628",
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {item.tanya}
+                    </span>
+                    <span
+                      style={{
+                        transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                        transition: "transform 0.2s",
+                        display: "flex",
+                      }}
+                    >
+                      <Icons.ChevronDown size={18} color="#1565C0" />
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div
+                      style={{
+                        padding: "0 20px 18px",
+                        fontSize: 14,
+                        color: "#5C6880",
+                        lineHeight: 1.7,
+                        borderTop: "1px solid #F4F6FA",
+                        paddingTop: 12,
+                      }}
+                    >
+                      {item.jawab}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1727,7 +1960,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
       <section
         id="testimoni"
         className="section-pad"
-        style={{ background: "white", padding: "64px 20px" }}
+        style={{ background: "#F4F6FA", padding: "64px 20px" }}
       >
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <span className="section-label">Ulasan Pelanggan</span>
@@ -1822,7 +2055,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               marginBottom: 10,
             }}
           >
-            BUTUH BANTUAN DARURAT?
+            BUTUH SEDOT WC TERDEKAT SEKARANG?
           </h2>
           <p
             style={{
@@ -1831,8 +2064,8 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               marginBottom: 24,
             }}
           >
-            Tim kami siap 24 jam. Hubungi sekarang dan dapatkan penanganan
-            cepat.
+            Tim kami siap 24 jam di Jakarta, Bogor, Depok, Tangerang, dan
+            Bekasi. Hubungi sekarang untuk penanganan cepat.
           </p>
           <div
             style={{
@@ -1961,7 +2194,8 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                 {[
                   ["Layanan", "#layanan"],
                   ["Armada", "#armada"],
-                  ["Wilayah", "#wilayah"],
+                  ["Wilayah Jabodetabek", "#wilayah"],
+                  ["Pertanyaan (FAQ)", "#faq"],
                   ["Hubungi Kami", "#beranda"],
                 ].map(([label, href]) => (
                   <a
@@ -2016,7 +2250,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               >
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                   <Icons.Pin size={14} color="#FFC107" />
-                  Pool Armada: Bekasi, Jawa Barat
+                  Area Layanan: Jabodetabek (Pool Kota Bekasi)
                 </span>
                 <a
                   href="tel:08129393996"
@@ -2038,6 +2272,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
 
           {/* Baris Copyright */}
           <div
+            className="footer-copy"
             style={{
               paddingTop: 16,
               display: "flex",
