@@ -126,7 +126,7 @@ const globalStyles = `
   .btn-outline:hover { background: var(--yellow); color: var(--navy); }
 
   .nav-link {
-    color: rgba(255,255,255,0.75); text-decoration: none;
+    color: rgba(255,255,255,0.65); text-decoration: none;
     font-size: 14px; font-weight: 500; transition: color 0.18s; cursor: pointer;
   }
   .nav-link:hover { color: var(--yellow); }
@@ -349,6 +349,17 @@ const globalStyles = `
       flex-direction: column !important;
       align-items: center !important;
     }
+    .card-ulasan-google {
+      padding: 22px 18px !important;
+      text-align: center !important;
+    }
+    .card-ulasan-google a,
+    .card-ulasan-google button {
+      width: 100% !important;
+    }
+    .qr-ulasan-box {
+      display: none !important;
+    }
     .hero-content .badge-darurat {
       margin-bottom: 14px !important;
       font-size: 10px !important;
@@ -492,19 +503,19 @@ const dokumentasiArmada = [
 
 const testimoni = [
   {
-    nama: "Budi Santoso",
+    nama: "Lina Mulyanti",
     lokasi: "Bekasi Utara",
     bintang: 5,
     teks: "Pelayanan sangat cepat, baru order jam 9 pagi langsung ditangani. Teknisi profesional dan bersih.",
   },
   {
-    nama: "Rina Wulandari",
+    nama: "Wulandari",
     lokasi: "Depok Tengah",
     bintang: 5,
     teks: "Sudah 3 kali pakai jasa ini untuk kos-kosan saya. Harga transparan, tidak ada biaya tersembunyi.",
   },
   {
-    nama: "Pak Hendra",
+    nama: "Hendra S",
     lokasi: "Tangerang Selatan",
     bintang: 5,
     teks: "Septic tank penuh mendadak sebelum acara keluarga. Tim datang dalam 45 menit. Luar biasa!",
@@ -2174,6 +2185,119 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               </div>
             ))}
           </div>
+          {/* KARTU ULAS KAMI DI GOOGLE + QR CODE */}
+          <div
+            className="card-ulasan-google"
+            style={{
+              marginTop: 24,
+              background: "white",
+              borderRadius: 18,
+              border: "1.5px solid #E8ECF4",
+              padding: "24px 28px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 24,
+              flexWrap: "wrap",
+            }}
+          >
+            <div style={{ flex: "1 1 300px" }}>
+              <h3
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: 28,
+                  color: "#0A1628",
+                  lineHeight: 1.05,
+                  marginBottom: 8,
+                }}
+              >
+                PUAS DENGAN LAYANAN KAMI? ULAS KAMI DI GOOGLE!
+              </h3>
+              <p
+                style={{
+                  fontSize: 13.5,
+                  color: "#5C6880",
+                  lineHeight: 1.65,
+                  marginBottom: 18,
+                  maxWidth: 500,
+                }}
+              >
+                Ulasan Anda sangat membantu calon pelanggan lain menemukan jasa
+                Sedot WC Sinar Jaya yang terpercaya. Klik tombol di bawah untuk
+                memberikan ulasan di Google.
+              </p>
+              <a
+                href="https://g.page/r/CTNDrT3e6L2UEBM/review"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackKonversi("Klik_Ulasan_Google")}
+                style={{ textDecoration: "none", display: "inline-block" }}
+              >
+                <button
+                  className="btn-kuning"
+                  style={{
+                    padding: "12px 22px",
+                    borderRadius: 10,
+                    fontSize: 14,
+                  }}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#0A1628"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                  Tulis Ulasan di Google
+                </button>
+              </a>
+            </div>
+
+            {/* Kotak QR Code (Tampil di Desktop/Tablet) */}
+            <div
+              className="qr-ulasan-box"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                background: "#F4F6FA",
+                border: "1.5px solid #E2E8F0",
+                borderRadius: 14,
+                padding: "14px 16px",
+                margin: "0 auto",
+              }}
+            >
+              <img
+                src="/assets/qr-ulasan.png"
+                alt="QR Code Ulasan Google Sedot WC Sinar Jaya"
+                width={140}
+                height={140}
+                style={{
+                  borderRadius: 8,
+                  background: "white",
+                  padding: 8,
+                  display: "block",
+                }}
+              />
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  color: "#0A1628",
+                  marginTop: 8,
+                  letterSpacing: "0.04em",
+                }}
+              >
+                SCAN UNTUK ULAS KAMI
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -2385,27 +2509,42 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                   color: "rgba(255,255,255,0.65)",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 8,
+                  gap: 10,
                 }}
               >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                  <Icons.Pin size={14} color="#FFC107" />
-                  Area Layanan: Jabodetabek (Pool Kota Bekasi)
-                </span>
                 <a
                   href="tel:08129393996"
                   onClick={() => trackKonversi("Footer_Telp")}
                   style={{
-                    display: "inline-flex",
+                    display: "grid",
+                    gridTemplateColumns: "122px 12px 1fr",
                     alignItems: "center",
-                    gap: 8,
                     color: "rgba(255,255,255,0.65)",
                     textDecoration: "none",
                   }}
                 >
-                  <Icons.Phone size={14} color="#FFC107" />
-                  Hotline 24 Jam: 0812-9393-996
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                    <Icons.Phone size={14} color="#FFC107" />
+                    Hotline
+                  </span>
+                  <span>:</span>
+                  <span>0812-9393-996</span>
                 </a>
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "122px 12px 1fr",
+                    alignItems: "center",
+                  }}
+                >
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                    <Icons.Pin size={14} color="#FFC107" />
+                    Pool Armada
+                  </span>
+                  <span>:</span>
+                  <span>Kota Bekasi, Jawa Barat</span>
+                </div>
               </div>
             </div>
           </div>
@@ -2415,18 +2554,12 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
             className="footer-copy"
             style={{
               paddingTop: 16,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: 8,
+              textAlign: "center",
               fontSize: 12,
-              color: "rgba(255,255,255,0.35)",
-              paddingRight: 64,
+              color: "rgba(255,255,255,0.4)",
             }}
           >
-            <span>© 2026 Sedot WC Sinar Jaya. All rights reserved.</span>
-            <span>Layanan Darurat 24 Jam Nonstop</span>
+            © 2026 Sedot WC Sinar Jaya. All rights reserved.
           </div>
         </div>
       </footer>
