@@ -151,12 +151,12 @@ const globalStyles = `
 
   .card-kota {
     background: white; border: 1.5px solid var(--gray-light);
-    border-radius: 16px; padding: 20px;
+    border-radius: 16px; padding: 24px;
   }
 
   .chip-wilayah {
     background: #F4F6FA; border: 1px solid #E2E8F0;
-    border-radius: 100px; padding: 6px 13px; font-size: 12.5px;
+    border-radius: 100px; padding: 6px 12px; font-size: 12px;
     font-weight: 600; color: var(--navy); cursor: pointer;
     display: inline-flex; align-items: center; gap: 5px;
     transition: border-color 0.18s, background 0.18s, transform 0.12s;
@@ -184,7 +184,6 @@ const globalStyles = `
   .grid-galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .grid-testimoni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .grid-keunggulan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .grid-wilayah { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .grid-footer { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; }
 
   .stripe-bg {
@@ -228,6 +227,20 @@ const globalStyles = `
     color: white; line-height: 0.95; letter-spacing: 0.01em;
   }
   .hero-title span { color: var(--yellow); }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+    width: 100%;
+  }
 
   .section-label {
     font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
@@ -318,7 +331,6 @@ const globalStyles = `
     .grid-galeri { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-testimoni { grid-template-columns: 1fr; }
     .grid-keunggulan { grid-template-columns: repeat(2, 1fr); }
-    .grid-wilayah { grid-template-columns: 1fr; }
     .grid-footer { grid-template-columns: 1fr; gap: 24px; }
   }
   @media (max-width: 600px) {
@@ -330,7 +342,50 @@ const globalStyles = `
     .mobile-bottom-bar { display: flex !important; }
     .floating-wa { display: none !important; }
     .section-pad { padding: 44px 16px !important; }
-    .hero-pad { padding: 40px 16px 60px !important; }
+    .hero-pad { padding: 28px 16px 52px !important; gap: 26px !important; }
+    .hero-content {
+      text-align: center !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+    .hero-content .badge-darurat {
+      margin-bottom: 14px !important;
+      font-size: 10px !important;
+      padding: 4px 11px !important;
+    }
+    .hero-title {
+      font-size: 46px !important;
+      line-height: 0.98 !important;
+    }
+    .hero-content p {
+      font-size: 13.5px !important;
+      line-height: 1.6 !important;
+      margin: 12px 0 18px !important;
+    }
+    .hero-cta-group {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+    .hero-cta-group a,
+    .hero-cta-group button {
+      width: 100% !important;
+    }
+    .hero-cta-group button {
+      padding: 12px 10px !important;
+      font-size: 13px !important;
+    }
+    .hero-stats-grid {
+      margin-top: 20px !important;
+      padding-top: 16px !important;
+      border-top: 1px solid rgba(255,255,255,0.08) !important;
+      gap: 8px !important;
+    }
+    .hero-stats-grid .number-big {
+      font-size: 32px !important;
+    }
     .footer-pad { padding: 28px 16px 115px !important; }
     .footer-copy { padding-right: 0 !important; }
   }
@@ -458,64 +513,95 @@ const testimoni = [
 
 const kelompokWilayah = [
   {
-    kota: "Sedot WC Jakarta",
-    subjudul: "Melayani seluruh 5 wilayah administratif DKI Jakarta",
-    area: [
-      "Jakarta Timur (Cakung, Duren Sawit, Jatinegara, Kramat Jati, Cipayung, Ciracas, Pasar Rebo, Makasar)",
-      "Jakarta Selatan (Kebayoran, Tebet, Pasar Minggu, Jagakarsa, Cilandak, Mampang)",
-      "Jakarta Pusat (Menteng, Tanah Abang, Kemayoran, Cempaka Putih, Senen)",
-      "Jakarta Barat (Cengkareng, Kebon Jeruk, Kembangan, Kalideres, Palmerah)",
-      "Jakarta Utara (Kelapa Gading, Tanjung Priok, Koja, Cilincing, Penjaringan)",
+    id: "jakarta",
+    tab: "Jakarta (42)",
+    kota: "Sedot WC DKI Jakarta (42 Kecamatan)",
+    subjudul: "Melayani seluruh wilayah Jakarta Timur, Selatan, Pusat, Barat & Utara",
+    grup: [
+      {
+        label: "Jakarta Timur",
+        kecamatan: ["Cakung", "Cipayung", "Ciracas", "Duren Sawit", "Jatinegara", "Kramat Jati", "Makasar", "Matraman", "Pasar Rebo", "Pulo Gadung"],
+      },
+      {
+        label: "Jakarta Selatan",
+        kecamatan: ["Cilandak", "Jagakarsa", "Kebayoran Baru", "Kebayoran Lama", "Mampang Prapatan", "Pancoran", "Pasar Minggu", "Pesanggrahan", "Setiabudi", "Tebet"],
+      },
+      {
+        label: "Jakarta Pusat",
+        kecamatan: ["Cempaka Putih", "Gambir", "Johar Baru", "Kemayoran", "Menteng", "Sawah Besar", "Senen", "Tanah Abang"],
+      },
+      {
+        label: "Jakarta Barat",
+        kecamatan: ["Cengkareng", "Grogol Petamburan", "Kalideres", "Kebon Jeruk", "Kembangan", "Palmerah", "Taman Sari", "Tambora"],
+      },
+      {
+        label: "Jakarta Utara",
+        kecamatan: ["Cilincing", "Kelapa Gading", "Koja", "Pademangan", "Penjaringan", "Tanjung Priok"],
+      },
     ],
   },
   {
-    kota: "Sedot WC Bekasi",
-    subjudul: "Melayani seluruh kecamatan Kota & Kabupaten Bekasi",
-    area: [
-      "Bekasi Barat",
-      "Bekasi Timur",
-      "Bekasi Selatan",
-      "Bekasi Utara",
-      "Medan Satria",
-      "Pondok Gede",
-      "Jatiasih",
-      "Pondok Melati",
-      "Rawalumbu",
-      "Mustikajaya",
-      "Bantargebang",
-      "Jatisampurna",
-      "Tambun",
-      "Cibitung",
-      "Cikarang",
+    id: "bekasi",
+    tab: "Bekasi (35)",
+    kota: "Sedot WC Kota & Kabupaten Bekasi (35 Kecamatan)",
+    subjudul: "Melayani seluruh 12 kecamatan Kota Bekasi dan 23 kecamatan Kabupaten Bekasi",
+    grup: [
+      {
+        label: "Kota Bekasi",
+        kecamatan: ["Bantargebang", "Bekasi Barat", "Bekasi Selatan", "Bekasi Timur", "Bekasi Utara", "Jatiasih", "Jatisampurna", "Medan Satria", "Mustikajaya", "Pondok Gede", "Pondok Melati", "Rawalumbu"],
+      },
+      {
+        label: "Kabupaten Bekasi",
+        kecamatan: ["Babelan", "Bojongmangu", "Cabangbungin", "Cibarusah", "Cibitung", "Cikarang Barat", "Cikarang Pusat", "Cikarang Selatan", "Cikarang Timur", "Cikarang Utara", "Karangbahagia", "Kedungwaringin", "Muaragembong", "Pebayuran", "Serang Baru", "Setu", "Sukakarya", "Sukatani", "Sukawangi", "Tambelang", "Tambun Selatan", "Tambun Utara", "Tarumajaya"],
+      },
     ],
   },
   {
-    kota: "Sedot WC Depok & Cibubur",
-    subjudul: "Armada terdekat siap meluncur ke seluruh kecamatan Depok",
-    area: [
-      "Cimanggis",
-      "Sukmajaya",
-      "Beji",
-      "Pancoran Mas",
-      "Tapos",
-      "Cilodong",
-      "Sawangan",
-      "Bojongsari",
-      "Limo",
-      "Cinere",
-      "Cipayung Depok",
-      "Cibubur & Sekitarnya",
+    id: "depok",
+    tab: "Depok (11)",
+    kota: "Sedot WC Depok & Cibubur (11 Kecamatan)",
+    subjudul: "Armada terdekat siap meluncur ke seluruh kecamatan Kota Depok & perbatasan Cibubur",
+    grup: [
+      {
+        label: "Kota Depok & Sekitarnya",
+        kecamatan: ["Beji", "Bojongsari", "Cilodong", "Cimanggis", "Cinere", "Cipayung", "Limo", "Pancoran Mas", "Sawangan", "Sukmajaya", "Tapos", "Cibubur"],
+      },
     ],
   },
   {
-    kota: "Sedot WC Tangerang & Bogor",
-    subjudul: "Jangkauan cepat untuk Kota/Kabupaten Tangerang, Tangsel & Bogor",
-    area: [
-      "Tangerang Kota (Cipondoh, Ciledug, Karawaci, Karang Tengah, Pinang)",
-      "Tangerang Selatan (BSD, Serpong, Pamulang, Ciputat, Bintaro)",
-      "Kabupaten Tangerang (Cikupa, Kelapa Dua, Curug, Balaraja)",
-      "Bogor Kota (Bogor Timur, Barat, Tengah, Utara, Selatan, Tanah Sareal)",
-      "Kabupaten Bogor (Cibinong, Gunung Putri, Cileungsi, Citeureup, Bojonggede)",
+    id: "tangerang",
+    tab: "Tangerang (49)",
+    kota: "Sedot WC Tangerang & Tangsel (49 Kecamatan)",
+    subjudul: "Melayani seluruh 13 kecamatan Kota Tangerang, 7 Tangsel & 29 Kabupaten Tangerang",
+    grup: [
+      {
+        label: "Kota Tangerang",
+        kecamatan: ["Batuceper", "Benda", "Cibodas", "Ciledug", "Cipondoh", "Jatiuwung", "Karang Tengah", "Karawaci", "Larangan", "Neglasari", "Periuk", "Pinang", "Tangerang"],
+      },
+      {
+        label: "Tangerang Selatan",
+        kecamatan: ["Ciputat", "Ciputat Timur", "Pamulang", "Pondok Aren", "Serpong", "Serpong Utara", "Setu"],
+      },
+      {
+        label: "Kabupaten Tangerang",
+        kecamatan: ["Balaraja", "Cikupa", "Cisauk", "Cisoka", "Curug", "Gunung Kaler", "Jambe", "Jayanti", "Kelapa Dua", "Kemiri", "Kosambi", "Kresek", "Kronjo", "Legok", "Mauk", "Mekar Baru", "Pagedangan", "Pakuhaji", "Panongan", "Pasar Kemis", "Rajeg", "Sepatan", "Sepatan Timur", "Sindang Jaya", "Solear", "Sukadiri", "Sukamulya", "Teluknaga", "Tigaraksa"],
+      },
+    ],
+  },
+  {
+    id: "bogor",
+    tab: "Bogor (46)",
+    kota: "Sedot WC Kota & Kabupaten Bogor (46 Kecamatan)",
+    subjudul: "Melayani seluruh 6 kecamatan Kota Bogor dan 40 kecamatan Kabupaten Bogor",
+    grup: [
+      {
+        label: "Kota Bogor",
+        kecamatan: ["Bogor Barat", "Bogor Selatan", "Bogor Tengah", "Bogor Timur", "Bogor Utara", "Tanah Sareal"],
+      },
+      {
+        label: "Kabupaten Bogor",
+        kecamatan: ["Babakan Madang", "Bojonggede", "Caringin", "Cariu", "Ciampea", "Ciawi", "Cibinong", "Cibungbulang", "Cigombong", "Cigudeg", "Cijeruk", "Cileungsi", "Ciomas", "Cisarua", "Ciseeng", "Citeureup", "Dramaga", "Gunung Putri", "Gunung Sindur", "Jasinga", "Jonggol", "Kemang", "Klapanunggal", "Leuwiliang", "Leuwisadeng", "Megamendung", "Nanggung", "Pamijahan", "Parung", "Parung Panjang", "Ranca Bungur", "Rumpin", "Sukajaya", "Sukamakmur", "Sukaraja", "Tajurhalang", "Tamansari", "Tanjungsari", "Tenjo", "Tenjolaya"],
+      },
     ],
   },
 ];
@@ -527,11 +613,13 @@ const opsiFormWilayah = [
   "Jakarta Barat",
   "Jakarta Utara",
   "Kota Bekasi",
-  "Kabupaten Bekasi (Tambun / Cikarang)",
+  "Kabupaten Bekasi",
   "Kota Depok & Cibubur",
   "Kota Tangerang",
-  "Tangerang Selatan (BSD / Bintaro / Pamulang)",
-  "Kota & Kabupaten Bogor",
+  "Tangerang Selatan",
+  "Kabupaten Tangerang",
+  "Kota Bogor",
+  "Kabupaten Bogor",
 ];
 
 const daftarFaq = [
@@ -541,7 +629,7 @@ const daftarFaq = [
       "Tarif jasa sedot WC / pengurasan septic tank penuh mulai dari Rp 300.000. Harga final selalu kami informasikan secara transparan sebelum selang diturunkan dan pengerjaan dimulai, tanpa biaya tersembunyi.",
   },
   {
-    tanya: "Berapa lama armada sedot WC terdekat sampai ke rumah saya?",
+    tanya: "Berapa lama armada sedot WC terdekat sampai ke lokasi?",
     jawab:
       "Dengan jaringan armada yang tersebar di Jakarta, Bogor, Depok, Tangerang, dan Bekasi, tim kami rata-rata tiba di lokasi sekitar 30 hingga 60 menit setelah pemesanan dikonfirmasi.",
   },
@@ -945,6 +1033,7 @@ export default function App() {
   const [popupLayanan, setPopupLayanan] = useState(null);
   const [privasiOpen, setPrivasiOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [activeKota, setActiveKota] = useState("jakarta");
 
   const handleSubmit = () => {
     if (!formNama || !formTelp) {
@@ -1267,7 +1356,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
             flexWrap: "wrap",
           }}
         >
-          <div style={{ flex: "1 1 380px", minWidth: 260 }}>
+          <div className="hero-content" style={{ flex: "1 1 380px", minWidth: 260 }}>
             <div className="badge-darurat" style={{ marginBottom: 20 }}>
               <span
                 style={{
@@ -1297,10 +1386,11 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
               }}
             >
               Layanan sedot WC terdekat, kuras septic tank penuh, dan pelancaran
-              saluran mampet area Jakarta, Bogor, Depok, Tangerang, dan Bekasi.
-              Siap meluncur 24 jam tanpa bongkar, harga transparan &amp; bergaransi.
+              saluran mampet seluruh kecamatan di Jakarta, Bogor, Depok,
+              Tangerang, dan Bekasi. Siap meluncur 24 jam tanpa bongkar, harga
+              transparan &amp; bergaransi.
             </p>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <div className="hero-cta-group">
               <button
                 className="btn-kuning"
                 onClick={() => setPopupLayanan("Sedot WC Jabodetabek / Terdekat")}
@@ -1318,19 +1408,11 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                     fontSize: 14,
                   }}
                 >
-                  Cek Area Wilayah
+                  Cek Area Layanan
                 </button>
               </a>
             </div>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3,1fr)",
-                gap: 12,
-                marginTop: 24,
-                width: "100%",
-              }}
-            >
+            <div className="hero-stats-grid">
               {[
                 ["10+", "Tahun Pengalaman"],
                 ["5.000+", "Pelanggan Puas"],
@@ -1414,7 +1496,7 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                     marginBottom: 3,
                   }}
                 >
-                  PESAN LAYANAN TERDEKAT
+                  PESAN CEPAT SEKARANG
                 </div>
                 <p style={{ fontSize: 12, color: "#5C6880", marginBottom: 16 }}>
                   Isi form ini, langsung terhubung ke WhatsApp armada kami
@@ -1515,12 +1597,12 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
                         marginBottom: 4,
                       }}
                     >
-                      Keterangan (opsional)
+                      Keterangan / Kecamatan (opsional)
                     </label>
                     <textarea
                       className="input-form"
                       rows={2}
-                      placeholder="Contoh: Septic tank penuh / saluran mampet / gang masuk 30m..."
+                      placeholder="Contoh: Kec. Duren Sawit, septic tank penuh / gang masuk 30m..."
                       value={formKet}
                       onChange={(e) => setFormKet(e.target.value)}
                       style={{ resize: "none" }}
@@ -1821,60 +1903,120 @@ Mohon info estimasi dan jadwal kedatangannya. Terima kasih.`;
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <span className="section-label">Area Pelayanan Terdekat</span>
           <h2 className="section-title" style={{ marginBottom: 8 }}>
-            JANGKAUAN WILAYAH JABODETABEK
+            JANGKAUAN SELURUH KECAMATAN JABODETABEK
           </h2>
           <p
             style={{
               color: "#5C6880",
               fontSize: 14,
-              marginBottom: 28,
+              marginBottom: 24,
               maxWidth: 660,
               lineHeight: 1.6,
             }}
           >
-            Armada terdekat kami siap meluncur ke seluruh Jakarta, Bogor, Depok,
-            Tangerang, dan Bekasi. Klik area atau kecamatan Anda untuk langsung
-            terhubung dengan tim lapangan:
+            Pilih kota Anda di bawah ini, lalu klik kecamatan untuk langsung
+            memesan armada terdekat:
           </p>
 
-          <div className="grid-wilayah">
-            {kelompokWilayah.map((grup) => (
-              <div key={grup.kota} className="card-kota">
-                <div
+          {/* Tombol Tab Kota */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 8,
+              marginBottom: 20,
+            }}
+          >
+            {kelompokWilayah.map((k) => {
+              const aktif = activeKota === k.id;
+              return (
+                <button
+                  key={k.id}
+                  type="button"
+                  onClick={() => setActiveKota(k.id)}
                   style={{
+                    padding: "10px 18px",
+                    borderRadius: 100,
+                    border: aktif ? "1.5px solid #0A1628" : "1.5px solid #DCE3F0",
+                    background: aktif ? "#0A1628" : "white",
+                    color: aktif ? "#FFC107" : "#0A1628",
+                    fontSize: 13,
                     fontWeight: 700,
-                    fontSize: 16,
-                    color: "#0A1628",
-                    marginBottom: 3,
+                    cursor: "pointer",
+                    fontFamily: "'IBM Plex Sans', sans-serif",
+                    transition: "all 0.18s",
                   }}
                 >
-                  {grup.kota}
-                </div>
-                <div
-                  style={{
-                    fontSize: 12.5,
-                    color: "#5C6880",
-                    marginBottom: 14,
-                  }}
-                >
-                  {grup.subjudul}
-                </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                  {grup.area.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => setPopupLayanan(`Sedot WC Area ${item}`)}
-                      className="chip-wilayah"
-                    >
-                      <Icons.Pin size={13} color="#1565C0" />
-                      {item}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
+                  {k.tab}
+                </button>
+              );
+            })}
           </div>
+
+          {/* Konten Tab (Semua kota tetap dirender di DOM untuk SEO) */}
+          {kelompokWilayah.map((k) => (
+            <div
+              key={k.id}
+              className="card-kota"
+              style={{
+                display: activeKota === k.id ? "block" : "none",
+              }}
+            >
+              <div
+                style={{
+                  fontWeight: 700,
+                  fontSize: 17,
+                  color: "#0A1628",
+                  marginBottom: 4,
+                }}
+              >
+                {k.kota}
+              </div>
+              <div
+                style={{
+                  fontSize: 13,
+                  color: "#5C6880",
+                  marginBottom: 18,
+                }}
+              >
+                {k.subjudul}
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                {k.grup.map((sub) => (
+                  <div key={sub.label}>
+                    <div
+                      style={{
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        color: "#1565C0",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.08em",
+                        marginBottom: 8,
+                      }}
+                    >
+                      {sub.label}
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+                      {sub.kecamatan.map((kec) => (
+                        <button
+                          key={kec}
+                          type="button"
+                          onClick={() =>
+                            setPopupLayanan(`Sedot WC Kec. ${kec} (${sub.label})`)
+                          }
+                          className="chip-wilayah"
+                        >
+                          <Icons.Pin size={12} color="#1565C0" />
+                          <span>{kec}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
