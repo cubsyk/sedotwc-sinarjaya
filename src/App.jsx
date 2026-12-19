@@ -479,7 +479,7 @@ const layanan = [
 // Simpan foto asli armada di public/assets/armada-1.jpg, armada-2.jpg, armada-3.jpg
 const dokumentasiArmada = [
   {
-    img: "/assets/armada-1.jpg",
+    img: "/assets/armada-1.jpeg",
     fallbackIcon: <Icons.Truck />,
     badge: "Armada Tangki Vakum",
     title: "Truk Tangki Kapasitas Besar & Terawat",
